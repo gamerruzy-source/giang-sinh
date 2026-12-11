@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Merry Christmas</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Pacifico&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <style>
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
@@ -20,11 +20,13 @@
             padding: 0;
             width: 100%;
             height: 100%;
+            height: 100dvh;
             overflow: hidden;
             background: #000000;
             font-family: 'Plus Jakarta Sans', sans-serif;
             color: #f8fafc;
             user-select: none;
+            -webkit-user-select: none;
         }
 
         .font-luxury {
@@ -45,6 +47,7 @@
             inset: 0;
             width: 100%;
             height: 100%;
+            height: 100dvh;
             z-index: 1;
             background: #000000;
             display: flex;
@@ -65,13 +68,13 @@
             top: 0;
             left: 0;
             width: 100vw;
-            height: 100vh;
+            height: 100%;
+            height: 100dvh;
             z-index: 5;
             pointer-events: none;
             display: block;
         }
 
-        /* Viền điện ảnh tinh tế bao quanh khung hình */
         .cinematic-vignette {
             position: fixed;
             inset: 0;
@@ -99,7 +102,7 @@
         /* ================= 3. TIÊU ĐỀ GIÁNG SINH ================= */
         .hero-header {
             position: fixed;
-            top: clamp(20px, 3.6vh, 34px);
+            top: calc(clamp(16px, 3vh, 34px) + env(safe-area-inset-top, 0px));
             left: 0;
             right: 0;
             text-align: center;
@@ -141,14 +144,9 @@
             height: 96px;
             border-radius: 12px;
             padding: 4px;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.28) 0%, rgba(254, 240, 138, 0.12) 50%, rgba(15, 23, 42, 0.55) 100%);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.28) 0%, rgba(254, 240, 138, 0.12) 50%, rgba(15, 23, 42, 0.72) 100%);
             border: 1px solid rgba(254, 240, 138, 0.48);
-            box-shadow:
-                0 12px 28px rgba(0, 0, 0, 0.72),
-                inset 0 1px 1px rgba(255, 255, 255, 0.38),
-                0 0 16px rgba(234, 179, 8, 0.16);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.72);
             cursor: pointer;
             pointer-events: auto;
             will-change: transform, opacity;
@@ -161,32 +159,14 @@
                 width: 88px;
                 height: 116px;
                 border-radius: 13px;
-                padding: 4px;
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
             }
-        }
-
-        .falling-photo-card::after {
-            content: '';
-            position: absolute;
-            top: -60%;
-            left: -130%;
-            width: 70%;
-            height: 220%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
-            transform: rotate(25deg);
-            pointer-events: none;
-            transition: left 0.7s ease;
-        }
-
-        .falling-photo-card:hover::after {
-            left: 150%;
         }
 
         .falling-photo-card:hover {
             border-color: rgba(254, 240, 138, 0.98);
-            box-shadow:
-                0 18px 40px rgba(0, 0, 0, 0.88),
-                0 0 30px rgba(254, 240, 138, 0.55);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.85), 0 0 24px rgba(254, 240, 138, 0.45);
             z-index: 30;
         }
 
@@ -206,7 +186,7 @@
             right: 6px;
             padding: 2px 4px;
             border-radius: 5px;
-            background: rgba(4, 8, 18, 0.75);
+            background: rgba(4, 8, 18, 0.78);
             font-size: 8px;
             letter-spacing: 0.02em;
             color: #fef08a;
@@ -240,39 +220,47 @@
             gap: 7px;
             padding: 4px 12px;
             border-radius: 999px;
-            background: rgba(6, 12, 26, 0.42);
+            background: rgba(6, 12, 26, 0.48);
             border: 1px solid rgba(254, 240, 138, 0.16);
         }
 
         /* ================= 6. NÚT ÂM THANH ================= */
         #sound-btn {
             position: fixed;
-            top: 24px;
-            right: 24px;
+            top: calc(18px + env(safe-area-inset-top, 0px));
+            right: calc(18px + env(safe-area-inset-right, 0px));
             z-index: 40;
-            height: 40px;
-            padding: 0 14px;
+            height: 38px;
+            padding: 0 13px;
             border-radius: 999px;
-            background: rgba(8, 15, 32, 0.52);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(254, 240, 138, 0.32);
+            background: rgba(8, 15, 32, 0.65);
+            border: 1px solid rgba(254, 240, 138, 0.35);
             color: #fef08a;
             display: inline-flex;
             align-items: center;
             gap: 8px;
             cursor: pointer;
-            transition: all 0.35s ease;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
             font-size: 11px;
             letter-spacing: 0.14em;
             text-transform: uppercase;
         }
 
+        @media (min-width: 768px) {
+            #sound-btn {
+                top: 24px;
+                right: 24px;
+                height: 40px;
+                padding: 0 14px;
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+            }
+        }
+
         #sound-btn:hover {
             background: rgba(234, 179, 8, 0.2);
             border-color: rgba(254, 240, 138, 0.8);
-            transform: translateY(-1px);
         }
 
         .eq-bars {
@@ -301,17 +289,25 @@
 
         #audio-hint {
             position: fixed;
-            bottom: 22px;
+            bottom: calc(18px + env(safe-area-inset-bottom, 0px));
             left: 50%;
             transform: translateX(-50%);
             z-index: 35;
-            font-size: 11px;
-            letter-spacing: 0.22em;
+            font-size: 10px;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
-            color: rgba(254, 240, 138, 0.68);
+            color: rgba(254, 240, 138, 0.72);
             pointer-events: none;
             transition: opacity 0.8s ease;
             white-space: nowrap;
+        }
+
+        @media (min-width: 768px) {
+            #audio-hint {
+                bottom: 22px;
+                font-size: 11px;
+                letter-spacing: 0.22em;
+            }
         }
 
         #audio-hint.hidden-hint {
@@ -323,16 +319,21 @@
             position: fixed;
             inset: 0;
             z-index: 50;
-            background: rgba(5, 5, 7, 0.82);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(5, 5, 7, 0.86);
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 18px;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.35s ease, visibility 0.35s ease;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            #lightbox-modal {
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+            }
         }
 
         #lightbox-modal.open {
@@ -344,15 +345,15 @@
             position: relative;
             max-width: 440px;
             width: 100%;
-            max-height: 92vh;
+            max-height: 88dvh;
             overflow-y: auto;
             padding: 20px 22px 26px;
             border-radius: 14px;
             background: #171513;
             border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.92);
-            transform: scale(0.92) translateY(16px);
-            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92);
+            transform: scale(0.94) translateY(12px);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         #lightbox-modal.open .lightbox-card {
@@ -361,27 +362,26 @@
 
         .lightbox-close-btn {
             position: absolute;
-            top: 16px;
-            right: 16px;
+            top: 14px;
+            right: 14px;
             z-index: 5;
             width: 38px;
             height: 38px;
             border-radius: 50%;
-            background: rgba(24, 28, 38, 0.92);
-            border: 1.5px solid rgba(250, 204, 21, 0.42);
+            background: rgba(24, 28, 38, 0.94);
+            border: 1.5px solid rgba(250, 204, 21, 0.45);
             color: #facc15;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
             transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
         }
 
         .lightbox-close-btn:hover {
             background: rgba(38, 44, 60, 0.98);
             border-color: rgba(250, 204, 21, 0.9);
-            transform: scale(1.08) rotate(90deg);
+            transform: scale(1.06);
         }
 
         .lightbox-img-wrap {
@@ -396,7 +396,7 @@
 
         .lightbox-img-wrap img {
             width: 100%;
-            max-height: 62vh;
+            max-height: 58dvh;
             object-fit: contain;
             display: block;
         }
@@ -404,11 +404,10 @@
         .lightbox-title {
             font-family: 'Pacifico', cursive;
             color: #f27457;
-            font-size: clamp(26px, 5.5vw, 34px);
+            font-size: clamp(24px, 5.5vw, 34px);
             line-height: 1.35;
             text-align: center;
             margin: 18px 0 10px;
-            text-shadow: 0 2px 14px rgba(242, 116, 87, 0.25);
         }
 
         .lightbox-message {
@@ -426,7 +425,7 @@
 
     <!-- 1. Video cây thông Noel -->
     <div id="main">
-        <video src="./assets/1.mp4" id="video_url" muted autoplay playsinline preload="auto"></video>
+        <video src="./assets/1.mp4" id="video_url" muted autoplay playsinline webkit-playsinline preload="metadata"></video>
     </div>
 
     <!-- 2. Lớp tuyết rơi chậm phủ kín 100% màn hình & bụi sao chuột -->
@@ -443,7 +442,7 @@
     <div class="cinematic-frame"></div>
 
     <!-- 6. Nút bật/tắt nhạc Noel -->
-    <button id="sound-btn" aria-label="Bật hoặc tắt nhạc Giáng sinh">
+    <button id="sound-btn" type="button" aria-label="Bật hoặc tắt nhạc Giáng sinh">
         <span id="eq-bars" class="eq-bars">
             <span class="eq-bar"></span>
             <span class="eq-bar"></span>
@@ -467,7 +466,7 @@
     <!-- 8. Modal hiển thị khi nhấn vào ảnh -->
     <div id="lightbox-modal">
         <div class="lightbox-card" onclick="event.stopPropagation()">
-            <button id="lightbox-close" class="lightbox-close-btn" aria-label="Đóng">
+            <button id="lightbox-close" type="button" class="lightbox-close-btn" aria-label="Đóng">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
                     <path d="M18 6L6 18M6 6l12 12"/>
                 </svg>
@@ -481,16 +480,9 @@
     </div>
 
     <script>
-        /**
-         * ============================================================================
-         * 1. CẤU HÌNH ĐIỂM DỪNG CẢ CÂY THÔNG, 6 ẢNH & LỜI NHẮN
-         * ============================================================================
-         */
-        // Dừng trước khi kết thúc video 0.85 giây (lúc máy quay đã lùi ra thấy trọn cả cây, trước đoạn mờ đen).
-        // - Nếu vẫn hơi chưa thấy hết chân cây: giảm xuống 0.6 hoặc 0.45
-        // - Nếu hơi mờ tối ở cuối: tăng lên 1.1 hoặc 1.2
-        // - Hoặc điền chính xác giây muốn dừng vào FREEZE_AT_SECOND (VD: 8.2)
-        const FREEZE_BEFORE_END = 0.85;
+        // Dừng sớm hơn 1.8s trước khi hết video để tránh khung hình đen ở cuối;
+        // nếu muốn cố định đúng giây, đổi FREEZE_AT_SECOND thành số giây (ví dụ: 4.5)
+        const FREEZE_BEFORE_END = 1.8;
         const FREEZE_AT_SECOND = null;
 
         const MEMORY_PHOTOS = [
@@ -539,13 +531,10 @@
             "Sending you light and warmth this Christmas"
         ];
 
-        /**
-         * ============================================================================
-         * 2. ĐIỀU KHIỂN VIDEO: CHẠY ĐẾN ĐOẠN THẤY TRỌN CẢ CÂY RỒI DỪNG GIỮ NGUYÊN
-         * ============================================================================
-         */
+        // ================= ĐIỀU KHIỂN VIDEO =================
         const videoEl = document.getElementById('video_url');
         let videoFinished = false;
+        let revealFallbackTimer = null;
 
         function getVideoFreezeTime() {
             if (!isFinite(videoEl.duration) || videoEl.duration <= 0) return null;
@@ -558,23 +547,39 @@
         function freezeVideoAndReveal(needRewind = false) {
             if (videoFinished) return;
             videoFinished = true;
-            videoEl.pause();
+            if (revealFallbackTimer) {
+                clearTimeout(revealFallbackTimer);
+                revealFallbackTimer = null;
+            }
+            try { videoEl.pause(); } catch (e) {}
             if (needRewind) {
                 const stopTime = getVideoFreezeTime();
                 if (stopTime !== null) {
-                    videoEl.currentTime = stopTime;
+                    try { videoEl.currentTime = stopTime; } catch (e) {}
                 }
             }
             triggerPostIntroReveal();
         }
 
         function ensureVideoPlaying() {
-            if (videoEl && videoEl.paused && !videoEl.ended && !videoFinished) {
-                videoEl.play().catch(() => {});
+            if (!videoEl || videoFinished) return;
+            if (videoEl.paused && !videoEl.ended) {
+                const playPromise = videoEl.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(() => {
+                        if (!revealFallbackTimer && !videoFinished) {
+                            revealFallbackTimer = setTimeout(() => {
+                                if (!videoFinished && videoEl.currentTime < 0.2) {
+                                    triggerPostIntroReveal();
+                                }
+                            }, 2500);
+                        }
+                    });
+                }
             }
         }
 
-        videoEl.addEventListener('ended', () => freezeVideoAndReveal(true));
+        videoEl.addEventListener('canplay', ensureVideoPlaying);
         videoEl.addEventListener('error', () => {
             videoFinished = true;
             triggerPostIntroReveal();
@@ -582,11 +587,7 @@
 
         window.addEventListener('DOMContentLoaded', ensureVideoPlaying);
 
-        /**
-         * ============================================================================
-         * 3. BỘ PHÁT NHẠC HỘP NHẠC CELESTA: JINGLE BELLS & DECK THE HALLS
-         * ============================================================================
-         */
+        // ================= BỘ PHÁT NHẠC CELESTA =================
         class CelestaMusicEngine {
             constructor() {
                 this.ctx = null;
@@ -600,7 +601,6 @@
                 };
 
                 this.score = [
-                    // --- Jingle Bells ---
                     { f: N.E5, d: 0.28, b: N.C3 }, { f: N.E5, d: 0.28 }, { f: N.E5, d: 0.56 },
                     { f: N.E5, d: 0.28, b: N.C3 }, { f: N.E5, d: 0.28 }, { f: N.E5, d: 0.56 },
                     { f: N.E5, d: 0.28, b: N.C3 }, { f: N.G5, d: 0.28 }, { f: N.C5, d: 0.42 }, { f: N.D5, d: 0.14 }, { f: N.E5, d: 1.05 },
@@ -618,7 +618,6 @@
                     { f: N.G5, d: 0.28, b: N.G3 }, { f: N.G5, d: 0.28 }, { f: N.F5, d: 0.28 }, { f: N.D5, d: 0.28 }, { f: N.C5, d: 1.1, b: N.C3 },
                     { f: N.R, d: 0.45 },
 
-                    // --- Deck the Halls ---
                     { f: N.G5, d: 0.45, b: N.C3 }, { f: N.F5, d: 0.15 }, { f: N.E5, d: 0.30 }, { f: N.D5, d: 0.30 },
                     { f: N.C5, d: 0.30, b: N.C3 }, { f: N.D5, d: 0.30 }, { f: N.E5, d: 0.30 }, { f: N.C5, d: 0.30 },
                     { f: N.D5, d: 0.15, b: N.G3 }, { f: N.E5, d: 0.15 }, { f: N.F5, d: 0.15 }, { f: N.D5, d: 0.15 }, { f: N.E5, d: 0.45 }, { f: N.D5, d: 0.15 },
@@ -676,6 +675,7 @@
             async start() {
                 if (!this.ctx) {
                     const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return false;
                     this.ctx = new AudioCtx();
                 }
                 if (this.ctx.state === 'suspended') {
@@ -750,19 +750,16 @@
         window.addEventListener('DOMContentLoaded', tryAutoPlayMusic);
         window.addEventListener('load', tryAutoPlayMusic);
         ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
-            window.addEventListener(evt, tryAutoPlayMusic);
+            window.addEventListener(evt, tryAutoPlayMusic, { passive: true });
         });
 
-        /**
-         * ============================================================================
-         * 4. HIỆU ỨNG TUYẾT RƠI CHẬM DỊU DÀNG (CHUẨN HÓA TỐC ĐỘ CHO MỌI MÀN HÌNH 60/144HZ)
-         * ============================================================================
-         */
+        // ================= HIỆU ỨNG TUYẾT RƠI =================
         const snowCanvas = document.getElementById('snow-canvas');
         const ctx = snowCanvas.getContext('2d');
 
         let width = window.innerWidth;
         let height = window.innerHeight;
+        const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth < 768;
 
         let pointerNormX = 0;
         let pointerNormY = 0;
@@ -771,9 +768,9 @@
         const cursorSparks = [];
 
         window.addEventListener('pointermove', (e) => {
-            pointerNormX = (e.clientX / width - 0.5) * 2;
-            pointerNormY = (e.clientY / height - 0.5) * 2;
-            if (cursorSparks.length < 32) {
+            pointerNormX = (e.clientX / Math.max(1, width) - 0.5) * 2;
+            pointerNormY = (e.clientY / Math.max(1, height) - 0.5) * 2;
+            if (!isMobileDevice && cursorSparks.length < 32) {
                 cursorSparks.push({
                     x: e.clientX + (Math.random() - 0.5) * 8,
                     y: e.clientY + (Math.random() - 0.5) * 8,
@@ -783,16 +780,17 @@
                     life: 1.0
                 });
             }
-        });
+        }, { passive: true });
 
         function resizeCanvas() {
             width = Math.floor(window.innerWidth);
             height = Math.floor(window.innerHeight);
-            snowCanvas.width = width;
-            snowCanvas.height = height;
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            const dpr = Math.min(window.devicePixelRatio || 1, isMobileDevice ? 1.5 : 2);
+            snowCanvas.width = Math.floor(width * dpr);
+            snowCanvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
-        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('resize', resizeCanvas, { passive: true });
         resizeCanvas();
 
         function drawCrystalSnowflake(targetCtx, x, y, radius, angle, alpha) {
@@ -817,8 +815,8 @@
             targetCtx.restore();
         }
 
-        // Tuyết rơi chậm và đều (vy giảm từ 0.75..2.5 xuống 0.35..1.15)
-        const ambientSnow = Array.from({ length: 320 }, () => {
+        const snowCount = isMobileDevice ? 160 : 320;
+        const ambientSnow = Array.from({ length: snowCount }, () => {
             const layer = Math.random();
             return {
                 x: Math.random() * width,
@@ -839,11 +837,7 @@
             };
         });
 
-        /**
-         * ============================================================================
-         * 5. HIỆU ỨNG ẢNH RƠI CHẬM TỪ TRÊN XUỐNG & MODAL XEM ẢNH
-         * ============================================================================
-         */
+        // ================= ẢNH RƠI & MODAL =================
         const fallingPhotosLayer = document.getElementById('falling-photos-layer');
         const lightboxModal = document.getElementById('lightbox-modal');
         const lightboxClose = document.getElementById('lightbox-close');
@@ -902,6 +896,7 @@
             const img = document.createElement('img');
             img.src = item.url;
             img.alt = item.title;
+            img.loading = 'eager';
 
             const tag = document.createElement('div');
             tag.className = 'photo-tag';
@@ -919,7 +914,7 @@
                 laneIdx: chosenLane,
                 baseX: clampedX,
                 y: -130,
-                vy: 0.42 + Math.random() * 0.22, // Rơi chậm rãi, rất dễ nhấn xem
+                vy: 0.42 + Math.random() * 0.22,
                 swayAmp: 12 + Math.random() * 14,
                 swayFreq: 0.005 + Math.random() * 0.002,
                 phase: Math.random() * Math.PI * 2,
@@ -928,12 +923,8 @@
                 hovered: false
             };
 
-            card.addEventListener('mouseenter', () => {
-                photoObj.hovered = true;
-            });
-            card.addEventListener('mouseleave', () => {
-                photoObj.hovered = false;
-            });
+            card.addEventListener('mouseenter', () => { photoObj.hovered = true; });
+            card.addEventListener('mouseleave', () => { photoObj.hovered = false; });
             card.addEventListener('click', (e) => {
                 e.stopPropagation();
                 openPhotoModal(item);
@@ -946,7 +937,8 @@
         function updateFallingPhotos(now, dt) {
             if (!postIntroRevealed || isModalOpen) return;
 
-            if (now - lastPhotoSpawnTime > 3200 && activePhotos.length < 7 && document.visibilityState === 'visible') {
+            const maxPhotos = isMobileDevice ? 4 : 7;
+            if (now - lastPhotoSpawnTime > 3200 && activePhotos.length < maxPhotos && document.visibilityState === 'visible') {
                 spawnFallingPhoto();
                 lastPhotoSpawnTime = now;
             }
@@ -977,11 +969,7 @@
             }
         }
 
-        /**
-         * ============================================================================
-         * 6. MƯA LỜI CHÚC RƠI CHẬM DỄ ĐỌC, CHỐNG VA CHẠM & TRÁNH ĐÈ TIÊU ĐỀ
-         * ============================================================================
-         */
+        // ================= MƯA LỜI CHÚC =================
         const wishesLayer = document.getElementById('wishes-layer');
         const activeWishes = [];
         let lastWishTime = 0;
@@ -1028,7 +1016,7 @@
                 laneIdx: chosenLane,
                 baseX: clampedX,
                 y: -60,
-                vy: 0.48 + Math.random() * 0.16, // Lời chúc trôi chậm, dễ đọc trọn câu
+                vy: 0.48 + Math.random() * 0.16,
                 swayAmp: 8 + depth * 7,
                 swayFreq: 0.0055,
                 phase: Math.random() * Math.PI * 2,
@@ -1070,11 +1058,7 @@
             }
         }
 
-        /**
-         * ============================================================================
-         * 7. KÍCH HOẠT HIỆU ỨNG ĐOẠN SAU & VÒNG LẶP RENDER CHUẨN THỜI GIAN THỰC
-         * ============================================================================
-         */
+        // ================= VÒNG LẶP RENDER =================
         function triggerPostIntroReveal() {
             if (postIntroRevealed) return;
             postIntroRevealed = true;
@@ -1091,7 +1075,6 @@
             if (!startTime) startTime = timestamp;
             if (!lastFrameTime) lastFrameTime = timestamp;
 
-            // Chuẩn hóa hệ số tốc độ theo mốc 60fps để máy 144Hz không bị chạy nhanh hơn bình thường
             const dt = Math.min((timestamp - lastFrameTime) / 16.667, 2.5);
             lastFrameTime = timestamp;
             const elapsed = (timestamp - startTime) * 0.001;
@@ -1099,7 +1082,8 @@
             smoothTiltX += (pointerNormX - smoothTiltX) * (0.05 * dt);
             smoothTiltY += (pointerNormY - smoothTiltY) * (0.05 * dt);
 
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            const dpr = Math.min(window.devicePixelRatio || 1, isMobileDevice ? 1.5 : 2);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             ctx.globalCompositeOperation = 'source-over';
             ctx.globalAlpha = 1;
             ctx.clearRect(0, 0, width, height);
@@ -1107,7 +1091,7 @@
             if (!videoFinished && videoEl.readyState >= 1) {
                 const stopTime = getVideoFreezeTime();
                 if (stopTime !== null && videoEl.currentTime >= stopTime) {
-                    freezeVideoAndReveal(false);
+                    freezeVideoAndReveal(true);
                 }
             }
 
@@ -1143,24 +1127,26 @@
                 });
             }
 
-            ctx.save();
-            ctx.globalCompositeOperation = 'lighter';
-            for (let i = cursorSparks.length - 1; i >= 0; i--) {
-                const sp = cursorSparks[i];
-                sp.x += sp.vx * dt;
-                sp.y += sp.vy * dt;
-                sp.life -= 0.022 * dt;
-                if (sp.life <= 0) {
-                    cursorSparks.splice(i, 1);
-                    continue;
+            if (cursorSparks.length > 0) {
+                ctx.save();
+                ctx.globalCompositeOperation = 'lighter';
+                for (let i = cursorSparks.length - 1; i >= 0; i--) {
+                    const sp = cursorSparks[i];
+                    sp.x += sp.vx * dt;
+                    sp.y += sp.vy * dt;
+                    sp.life -= 0.022 * dt;
+                    if (sp.life <= 0) {
+                        cursorSparks.splice(i, 1);
+                        continue;
+                    }
+                    ctx.globalAlpha = sp.life * 0.85;
+                    ctx.fillStyle = '#fef08a';
+                    ctx.beginPath();
+                    ctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2);
+                    ctx.fill();
                 }
-                ctx.globalAlpha = sp.life * 0.85;
-                ctx.fillStyle = '#fef08a';
-                ctx.beginPath();
-                ctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.restore();
             }
-            ctx.restore();
 
             updateFallingPhotos(timestamp, dt);
             updateFallingWishes(timestamp, dt);
