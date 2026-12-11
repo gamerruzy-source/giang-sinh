@@ -41,7 +41,7 @@
             font-family: 'Pacifico', cursive;
         }
 
-        /* ================= 1. VIDEO CÂY THÔNG (HIỆN TRỌN CẢ CÂY) ================= */
+        /* ================= 1. VIDEO CÂY THÔNG ================= */
         #main {
             position: fixed;
             inset: 0;
@@ -53,6 +53,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            overflow: hidden;
         }
 
         #video_url {
@@ -60,6 +61,18 @@
             height: 100%;
             object-fit: contain;
             display: block;
+            background: #000000;
+        }
+
+        /* Trên điện thoại: mở rộng cây thông rõ nét, không bị thu nhỏ quá */
+        @media (max-width: 767px) {
+            #video_url {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center center;
+                transform: scale(1.06);
+            }
         }
 
         /* ================= 2. CANVAS TUYẾT RƠI & BỤI SAO CHUỘT ================= */
@@ -80,7 +93,7 @@
             inset: 0;
             pointer-events: none;
             z-index: 30;
-            background: radial-gradient(ellipse at 50% 48%, transparent 64%, rgba(0, 0, 0, 0.45) 100%);
+            background: radial-gradient(ellipse at 50% 48%, transparent 64%, rgba(0, 0, 0, 0.38) 100%);
         }
 
         .cinematic-frame {
@@ -425,7 +438,7 @@
 
     <!-- 1. Video cây thông Noel -->
     <div id="main">
-        <video src="./assets/1.mp4" id="video_url" muted autoplay playsinline webkit-playsinline preload="metadata"></video>
+        <video src="./assets/1.mp4" id="video_url" muted autoplay playsinline webkit-playsinline preload="auto"></video>
     </div>
 
     <!-- 2. Lớp tuyết rơi chậm phủ kín 100% màn hình & bụi sao chuột -->
@@ -480,8 +493,6 @@
     </div>
 
     <script>
-        // Dừng sớm hơn 1.8s trước khi hết video để tránh khung hình đen ở cuối;
-        // nếu muốn cố định đúng giây, đổi FREEZE_AT_SECOND thành số giây (ví dụ: 4.5)
         const FREEZE_BEFORE_END = 1.8;
         const FREEZE_AT_SECOND = null;
 
@@ -569,16 +580,17 @@
                     playPromise.catch(() => {
                         if (!revealFallbackTimer && !videoFinished) {
                             revealFallbackTimer = setTimeout(() => {
-                                if (!videoFinished && videoEl.currentTime < 0.2) {
+                                if (!videoFinished) {
                                     triggerPostIntroReveal();
                                 }
-                            }, 2500);
+                            }, 2000);
                         }
                     });
                 }
             }
         }
 
+        videoEl.addEventListener('loadeddata', ensureVideoPlaying);
         videoEl.addEventListener('canplay', ensureVideoPlaying);
         videoEl.addEventListener('error', () => {
             videoFinished = true;
@@ -586,6 +598,7 @@
         });
 
         window.addEventListener('DOMContentLoaded', ensureVideoPlaying);
+        window.addEventListener('load', ensureVideoPlaying);
 
         // ================= BỘ PHÁT NHẠC CELESTA =================
         class CelestaMusicEngine {
@@ -815,7 +828,7 @@
             targetCtx.restore();
         }
 
-        const snowCount = isMobileDevice ? 160 : 320;
+        const snowCount = isMobileDevice ? 140 : 320;
         const ambientSnow = Array.from({ length: snowCount }, () => {
             const layer = Math.random();
             return {
